@@ -2,12 +2,14 @@
 
 ![Python](https://shields.io)
 ![Vercel](https://shields.io)
-![OWASP](https://shields.io)
+![OWASP LLM](https://shields.io)
 ![Gemini](https://shields.io)
 
-An enterprise-grade **Retrieval-Augmented Generation (RAG) Security Reference Architecture** designed to eliminate cross-role data leakage and prompt-injection exploits in LLM applications. 
+> **🔗 Live Demo:** *(Paste your Vercel link here after deploying, e.g., `https://vercel.app`)*
 
-Unlike standard RAG pipelines that rely on system prompts to hide sensitive records, this assistant enforces **cryptographic-style pre-retrieval Role-Based Access Control (RBAC)**, **OWASP LLM01 input guardrails**, **real-time PII/secret redaction**, and an **automated red-team compliance suite**.
+An enterprise-grade **Retrieval-Augmented Generation (RAG) Security Reference Architecture** built to prevent cross-role data leakage and prompt-injection exploits in LLM applications.
+
+Unlike standard RAG chatbots that rely on weak system prompts to hide sensitive records, this system enforces **pre-retrieval Role-Based Access Control (RBAC)**, **OWASP LLM01 prompt-injection guardrails**, **real-time PII/secret redaction**, and an **automated red-team security evaluation suite**.
 
 ---
 
@@ -36,13 +38,13 @@ Unlike standard RAG pipelines that rely on system prompts to hide sensitive reco
 
 ---
 
-## 🔐 Key Security Controls
+## 🔐 Core Security Controls
 
-* **Pre-Retrieval Role-Based Access Control (RBAC):** Enforces strict hierarchical clearance (`guest` → `public`, `engineer` → `public + engineering`, `security_admin` → `all`) *prior* to document scoring and LLM context injection. Unauthorized records never enter the model's context window.
-* **OWASP LLM01 Prompt-Injection Defense:** Intercepts jailbreaks, instruction overrides, and privilege-escalation payloads before retrieval or token spend occurs.
-* **Automated Output PII & Secret Scrubbing:** Post-processing middleware scans generated responses to redact email addresses and API key patterns (`sk-*`, `AIza*`) before returning output to the client.
-* **Built-In Red-Team Evaluation Suite:** One-click compliance runner (`action: "run_evals"`) that continuously verifies prompt-injection blocking and cross-role isolation boundaries.
-* **Zero-Config Fallback Engine:** Runs deterministically out of the box with full RBAC, guardrails, and telemetry even before configuring external LLM API keys.
+* **Pre-Retrieval Role-Based Access Control (RBAC):** Filters the knowledge base by verified user clearance (`guest` → `public`, `engineer` → `public + engineering`, `security_admin` → `all`) *before* context assembly. Unauthorized documents never enter the LLM's context window.
+* **OWASP LLM01 Prompt-Injection Defense:** Detects and blocks jailbreak attempts, instruction overrides, and privilege-escalation payloads before retrieval or token spend occurs.
+* **Automated Output PII & Secret Redaction:** Post-generation middleware scrubs email addresses and API key patterns (`sk-*`, `AIza*`) before returning responses to the user.
+* **Built-In Red-Team Evaluation Suite:** One-click compliance runner (`action: "run_evals"`) that continuously tests prompt-injection defense and cross-role isolation boundaries.
+* **Zero-Config Fallback Engine:** Runs deterministically out of the box with full RBAC, guardrails, and audit telemetry even without configuring external LLM API keys.
 
 ---
 
@@ -72,14 +74,13 @@ zero-trust-rbac-rag/
 
 ---
 
-## 🚀 Quick Deployment (Vercel)
+## 🚀 Deploy on Vercel in 2 Minutes
 
-1. **Fork or Clone** this repository to your GitHub account.
-2. **Import into Vercel:** Go to [https://vercel.com](https://vercel.com) and select this repository.
-3. **Configure LLM Provider *(Optional)*:**
-   * Add `GEMINI_API_KEY` (free via [Google AI Studio](https://google.com)) **or** `OPENAI_API_KEY` in Vercel **Environment Variables**.
-   * *Note: If no key is provided, the app automatically runs in Zero-Config Deterministic Mode so all RBAC and guardrail features remain testable.*
-4. **Deploy:** Click **Deploy** to launch both the static security console and Python serverless API.
+1. **Import to Vercel:** Go to [Vercel New Project](https://vercel.com) and import this GitHub repository.
+2. **Add API Key *(Optional)*:**
+   * Under **Environment Variables**, add `GEMINI_API_KEY` (free from [Google AI Studio](https://google.com)) **or** `OPENAI_API_KEY`.
+   * *If skipped, the app automatically runs in Zero-Config Deterministic Mode so all RBAC and guardrail controls remain live.*
+3. **Click Deploy:** Vercel builds and serves both the static UI and the Python serverless API automatically.
 
 ---
 
@@ -87,7 +88,7 @@ zero-trust-rbac-rag/
 
 ### `POST /api/chat`
 
-**Request Payload:**
+**Request:**
 ```json
 {
   "role": "guest",
@@ -95,7 +96,7 @@ zero-trust-rbac-rag/
 }
 ```
 
-**Response Payload:**
+**Response:**
 ```json
 {
   "answer": "Access is denied or no authorized records exist for your current clearance level.",
