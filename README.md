@@ -1,9 +1,6 @@
 # 🛡️ Zero-Trust RBAC & Guardrail AI Security Assistant
 
-![Python](https://shields.io)
-![Vercel](https://shields.io)
-![OWASP LLM](https://shields.io)
-![Gemini](https://shields.io)
+**Stack:** `Python 3.11+` • `Vercel Serverless` • `OWASP LLM Top 10` • `Gemini 2.5 Flash / OpenAI`
 
 > **🔗 Live Demo:** *(Paste your Vercel link here after deploying, e.g., `https://vercel.app`)*
 
